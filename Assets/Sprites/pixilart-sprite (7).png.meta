@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e5a8cdfd76b2ca0429a7ac78330c0143
+guid: 014857e36c5ed7d48b6c6c44997355c2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2877283838961468542
-    second: pixilart-sprite (4)_0
+      213: 2699721380527466488
+    second: pixilart-sprite (7)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wolf_0
+      name: pixilart-sprite (7)_0
       rect:
         serializedVersion: 2
         x: 0
@@ -113,16 +113,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e3c6af50b0a614545ab202c0fcb975ac
-      internalID: 429438131
+      spriteID: 8f7edd6ba46577520800000000000000
+      internalID: 2699721380527466488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Wolf_1
+      name: pixilart-sprite (7)_1
       rect:
         serializedVersion: 2
         x: 64
@@ -137,8 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2135c94207e9e524f9e05abf90ab2547
-      internalID: 1380176224
+      spriteID: 68f59d466f1584749bdedd477b4ddfa2
+      internalID: -1808792870
       vertices: []
       indices: 
       edges: []
@@ -147,7 +147,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ba90cdc91d4596240bb791531d262f77
+    spriteID: fac2c7aa1222e764e854eb6a0cae2131
     internalID: 0
     vertices: []
     indices: 
@@ -159,8 +159,8 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Wolf_0: 429438131
-      Wolf_1: 1380176224
+      pixilart-sprite (7)_0: 2699721380527466488
+      pixilart-sprite (7)_1: -1808792870
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
