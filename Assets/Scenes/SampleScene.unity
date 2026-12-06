@@ -691,7 +691,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   sheepCounterText: {fileID: 1062775143}
-  stageSettings: {fileID: 0}
 --- !u!4 &1381216375
 Transform:
   m_ObjectHideFlags: 0
