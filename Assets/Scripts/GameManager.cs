@@ -1,15 +1,27 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Scripting;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] int playerCounter;
-    int realSheepCounter;
+    [SerializeField] TextMeshProUGUI sheepCounterText;
+    int realSheepCount;
+    
+    int playerCounter;
+    public int PlayerCounter
+    {
+        get { return playerCounter; }
+        set 
+        { 
+            playerCounter = value;
+            sheepCounterText.text = playerCounter.ToString();
+        }
+    }
 
     [Preserve]
     void OnMainCounterAdd(InputValue value)
     {
-        playerCounter += (int)value.Get<float>();
+        PlayerCounter += (int)value.Get<float>();
     }
 }
