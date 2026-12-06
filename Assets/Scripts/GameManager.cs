@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
         set 
         { 
             playerCounter = value;
+            playerCounter = (playerCounter < 0) ? 0 : playerCounter;
             sheepCounterText.text = playerCounter.ToString();
         }
     }
