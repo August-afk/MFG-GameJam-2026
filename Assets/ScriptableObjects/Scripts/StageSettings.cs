@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "StageSettings", menuName = "Scriptable Objects/StageSettings")]
@@ -9,4 +10,12 @@ public class StageSettings : ScriptableObject
     public bool Wolves;
     public bool Troll;
     public bool BlackSheep;
+
 }
+public enum AnimalType
+    {
+        SHEEP,
+        PIG,
+        WOLF,
+        TROLL
+    }

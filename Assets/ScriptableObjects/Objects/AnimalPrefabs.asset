@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f0c75d8104bf254494594967a95540c, type: 3}
+  m_Name: AnimalPrefabs
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalPrefabs
+  sheepPrefab: {fileID: 4535144598852918707, guid: fa88f8db8441ee245ac9b4e256f98eaa, type: 3}
+  pigPrefab: {fileID: 8406109692084578324, guid: c15247171235469418094eea6863362f, type: 3}
+  wolvesPrefab: {fileID: 0}
+  trollPrefab: {fileID: 0}

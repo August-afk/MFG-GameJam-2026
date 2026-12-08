@@ -10,14 +10,26 @@ public class Sheep : MonoBehaviour
 
     IEnumerator MultipleJumps()
     {
-        StartCoroutine(Jump(4, 3));
+        StartCoroutine(Jump(10, 8));
+        yield return new WaitForSeconds(0.7f);
+        StartCoroutine(Jump(8, 6));
+        yield return new WaitForSeconds(0.7f);
+        StartCoroutine(Jump(6, 4));
+        yield return new WaitForSeconds(0.7f);
+        StartCoroutine(Jump(4, 1, 1, 2));
         yield return new WaitForSeconds(1);
-        StartCoroutine(Jump(3, 4));
-
+        StartCoroutine(Jump(1, -1));
+        yield return new WaitForSeconds(0.7f);
+        StartCoroutine(Jump(-1, -3));
+        yield return new WaitForSeconds(0.7f);
+        StartCoroutine(Jump(-3, -5));
+        yield return new WaitForSeconds(0.7f);
+        Destroy(gameObject);
     }
-    IEnumerator Jump(float point1, float point2, float duration = 1, float height = 2f)
+    IEnumerator Jump(float point1, float point2, float duration = 0.7f, float height = 1f)
     {
-        float bottomY = transform.position.y;
+        duration -= 0.2f;
+        float bottomY = 0;
         float koefficent = (1 / ((point1 - point2) / 2 * (point2 - point1) / 2)) * height;
         float timeElapsed = 0f;
         while(timeElapsed < duration)
@@ -39,5 +51,27 @@ public class Sheep : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         transform.position = new Vector2(point2, bottomY);
+        StartCoroutine(Land(point1, point2));
+    }
+
+    IEnumerator Land(float point1, float point2)
+    {
+        float duration = 0.2f;
+        float timeElapsed = 0f;
+        while (timeElapsed < duration)
+        {
+            float t;
+            if (point2 - point1 < 0)
+            {
+                t = 1 - (timeElapsed / duration);
+            }
+            else
+            {
+                t = timeElapsed / duration;
+            }
+            transform.rotation = Quaternion.Euler(0, 0, Mathf.LerpAngle(-60, 60, t));
+            timeElapsed += Time.deltaTime;
+            yield return new WaitForFixedUpdate();
+        }
     }
 }
