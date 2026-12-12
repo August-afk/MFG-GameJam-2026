@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52fe3512a0095ef4b9f5d8614990188c, type: 3}
   m_Name: Stage 1
   m_EditorClassIdentifier: Assembly-CSharp::StageSettings
-  stageLength: 60
+  stageLength: 20
   Pigs: 1
-  Wolves: 0
+  Wolves: 1
   Troll: 0
   BlackSheep: 0

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalPrefabs
   sheepPrefab: {fileID: 4535144598852918707, guid: fa88f8db8441ee245ac9b4e256f98eaa, type: 3}
   pigPrefab: {fileID: 8406109692084578324, guid: c15247171235469418094eea6863362f, type: 3}
-  wolvesPrefab: {fileID: 0}
+  wolvesPrefab: {fileID: 6326952138066676805, guid: 587f1d3dfba914c4898d4855a5bbb3ca, type: 3}
   trollPrefab: {fileID: 0}

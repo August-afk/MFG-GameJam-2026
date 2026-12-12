@@ -17,7 +17,7 @@ public class Sheep : MonoBehaviour
         StartCoroutine(Jump(6, 4));
         yield return new WaitForSeconds(0.7f);
         StartCoroutine(Jump(4, 1, 1, 2));
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(1f);
         StartCoroutine(Jump(1, -1));
         yield return new WaitForSeconds(0.7f);
         StartCoroutine(Jump(-1, -3));

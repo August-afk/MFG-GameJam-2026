@@ -4,15 +4,19 @@ using UnityEngine.InputSystem;
 using UnityEngine.Scripting;
 using System.Collections.Generic;
 using System.Linq;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI sheepCounterText;
+    [SerializeField] GameObject levelFinishedUI;
     [SerializeField] StageSettings stageSettings;
     [SerializeField] AnimalPrefabs animalPrefabs;
     int realSheepCount;
 
     float timeUntilNextSpawn;
+    float levelTime;
+    bool isLevelDone;
 
     int playerCounter;
     public int PlayerCounter
@@ -26,6 +30,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        levelTime = stageSettings.stageLength;
+    }
+
     [Preserve]
     void OnMainCounterAdd(InputValue value)
     {
@@ -34,21 +43,30 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(timeUntilNextSpawn < 0)
+        if (levelTime > 0)
         {
-            realSheepCount += SpawnAnimal();
+            if (timeUntilNextSpawn < 0)
+            {
+                realSheepCount += SpawnAnimal();
+            }
+            else
+            {
+                timeUntilNextSpawn -= Time.fixedDeltaTime;
+            }
+            levelTime -= Time.fixedDeltaTime;
         }
-        else
+        else if (!isLevelDone)
         {
-            timeUntilNextSpawn -= Time.fixedDeltaTime;
+            isLevelDone = true;
+            StartCoroutine(FinishLevel());
         }
     }
 
     int SpawnAnimal()
     {
-        timeUntilNextSpawn = Random.Range(1, 5);
+        timeUntilNextSpawn = Random.Range(1, 3);
         // random number between zero and total probability
-        int rand = Random.Range(1, 5);
+        int rand = Random.Range(1, 6);
         // check if animal is true
         if (stageSettings.Pigs)
         {
@@ -62,11 +80,11 @@ public class GameManager : MonoBehaviour
                 rand -= 1;
             }
         }
-        if (stageSettings.Wolves)
+        if (stageSettings.Wolves && realSheepCount >= 2)
         {
             if (rand <= 1)
             {
-                //Spawn Wolf
+                Instantiate(animalPrefabs.wolvesPrefab);
                 return -2;
             }
             else
@@ -90,62 +108,64 @@ public class GameManager : MonoBehaviour
         return 1;
     }
 
+    IEnumerator FinishLevel()
+    {
+        yield return new WaitForSeconds(5);
+        GetComponent<PlayerInput>().enabled = false;
+        levelFinishedUI.transform.Find("PlayerCount").GetComponent<TextMeshProUGUI>().text = PlayerCounter.ToString();
+        levelFinishedUI.SetActive(true);
+        yield return new WaitForSeconds(2);
+        levelFinishedUI.transform.Find("RealCount").GetComponent<TextMeshProUGUI>().text = realSheepCount.ToString();
+        levelFinishedUI.transform.Find("RealCount").gameObject.SetActive(true);
+        yield return new WaitForSeconds(2);
+        if (CheckScore())
+        {
+            levelFinishedUI.transform.Find("NextLevel").gameObject.SetActive(true);
+        }
+        levelFinishedUI.transform.Find("RetryLevel").gameObject.SetActive(true);
+    }
 
-    void CheckScore()
+
+    bool CheckScore()
     {
         switch(playerCounter - realSheepCount)
         {
-            case -8:
-                //No sleep
-                break;
-            case -7:
-
-                break;
-            case -6:
-
-                break;
-            case -5:
-
-                break;
-            case -4:
-
-                break;
+            case < -3:
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You didn't sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                return false;
             case -3:
-
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 5 hours of sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
             case -2:
-
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 6 hours of sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
             case -1:
-
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 7 hours of sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
             case 0:
-                //Yay
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 8 hours of sleep!";
                 break;
             case 1:
-
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 9 hours of sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
             case 2:
-
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 10 hours of sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
             case 3:
-
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 11 hours of sleep.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
-            case 4:
-
-                break;
-            case 5:
-
-                break;
-            case 6:
-
-                break;
-            case 7:
-
-                break;
-            case 8:
-                //Overslept
-                break;
+            case > 3:
+                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You overslept.";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                return false;
         }
+        return true;
     }
 }

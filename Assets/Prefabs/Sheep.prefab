@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6893811991348704402}
   - component: {fileID: 1327294199731285425}
-  - component: {fileID: 6136526413615604241}
+  - component: {fileID: -5005573935362466377}
   m_Layer: 0
   m_Name: Sheep
   m_TagString: Untagged
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &6136526413615604241
+--- !u!114 &-5005573935362466377
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,6 +101,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 4535144598852918707}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4b6ea16a28b5ed4bb27cdcc08aaa61e, type: 3}
+  m_Script: {fileID: 11500000, guid: f1b815f7f8b39b84286cfb71db52064f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Sheep
+  m_EditorClassIdentifier: Assembly-CSharp::Animal
