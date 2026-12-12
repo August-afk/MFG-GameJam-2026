@@ -6,5 +6,11 @@ public class AnimalPrefabs : ScriptableObject
     public GameObject sheepPrefab;
     public GameObject pigPrefab;
     public GameObject wolvesPrefab;
-    public GameObject trollPrefab;
+    public GameObject ramPrefab;
+
+    [Header("TrollPrefabs")]
+    public GameObject sheepTroll;
+    public GameObject pigTroll;
+    public GameObject wolfTroll;
+    public GameObject ramTroll;
 }

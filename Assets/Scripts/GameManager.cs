@@ -67,13 +67,22 @@ public class GameManager : MonoBehaviour
         timeUntilNextSpawn = Random.Range(1, 3);
         // random number between zero and total probability
         int rand = Random.Range(1, 6);
+        int trollChance = (stageSettings.Troll) ? Random.Range(1, 6) : 0;
         // check if animal is true
         if (stageSettings.Pigs)
         {
             if(rand <= 1)
             {
-                Instantiate(animalPrefabs.pigPrefab);
-                return 0;
+                if(trollChance == 1)
+                {
+                    Instantiate(animalPrefabs.pigTroll);
+                    return 0;
+                }
+                else
+                {
+                    Instantiate(animalPrefabs.pigPrefab);
+                    return 0;
+                }
             }
             else
             {
@@ -84,28 +93,32 @@ public class GameManager : MonoBehaviour
         {
             if (rand <= 1)
             {
-                Instantiate(animalPrefabs.wolvesPrefab);
-                return -2;
+                if (trollChance == 1)
+                {
+                    Instantiate(animalPrefabs.wolfTroll);
+                    return 0;
+                }
+                else
+                {
+                    Instantiate(animalPrefabs.wolvesPrefab);
+                    return -2;
+                }
             }
             else
             {
                 rand -= 1;
             }
         }
-        if (stageSettings.Troll)
+        if (trollChance == 1)
         {
-            if (rand <= 1)
-            {
-                //Spawn Troll
-                return 0;
-            }
-            else
-            {
-                rand -= 1;
-            }
+            Instantiate(animalPrefabs.sheepTroll);
+            return 0;
         }
-        Instantiate(animalPrefabs.sheepPrefab);
-        return 1;
+        else
+        {
+            Instantiate(animalPrefabs.sheepPrefab);
+            return 1;
+        }
     }
 
     IEnumerator FinishLevel()

@@ -15,7 +15,7 @@ public class Troll : MonoBehaviour
         while (timeElapsed < duration)
         {
             float t = timeElapsed / duration;
-            transform.position = new Vector2(2, Mathf.Lerp(-3, 2, t));
+            transform.position = new Vector2(2.5f, Mathf.Lerp(-3, 2, t));
             timeElapsed += Time.deltaTime;
             yield return new WaitForFixedUpdate();
         }
@@ -24,7 +24,7 @@ public class Troll : MonoBehaviour
         while (timeElapsed < duration)
         {
             float t = 1 - (timeElapsed / duration);
-            transform.position = new Vector2(2, Mathf.Lerp(-3, 2, t));
+            transform.position = new Vector2(2.5f, Mathf.Lerp(-3, 2, t));
             timeElapsed += Time.deltaTime;
             yield return new WaitForFixedUpdate();
         }

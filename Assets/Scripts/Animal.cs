@@ -26,7 +26,7 @@ public class Animal : MonoBehaviour
         yield return new WaitForSeconds(0.7f);
         Destroy(gameObject);
     }
-    IEnumerator Jump(float point1, float point2, float duration = 0.7f, float height = 1f)
+    public IEnumerator Jump(float point1, float point2, float duration = 0.7f, float height = 1f)
     {
         duration -= 0.2f;
         float bottomY = 0;
