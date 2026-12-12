@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 6132397677813206983}
   - component: {fileID: 5632209619008636341}
   - component: {fileID: 5273513411232068820}
+  - component: {fileID: 6992212964603073166}
   m_Layer: 0
   m_Name: Pig
   m_TagString: Untagged
@@ -241,3 +242,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1ae47ffccc20aa4eabc00a313c4d5f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabbedAnimal
+--- !u!95 &6992212964603073166
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532795263013707488}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fb95bf194ea44894a933da4951d5a2fc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

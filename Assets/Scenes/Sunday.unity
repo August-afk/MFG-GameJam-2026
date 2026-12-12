@@ -1788,6 +1788,7 @@ MonoBehaviour:
   levelFinishedUI: {fileID: 1427125668}
   stageSettings: {fileID: 11400000, guid: b03d231432ab2ae47b1f0c89d70a8d56, type: 2}
   animalPrefabs: {fileID: 11400000, guid: c6323d64ccdf74b4caff2f4ab17fbd20, type: 2}
+  levelStageEnum: 0
 --- !u!4 &1381216375
 Transform:
   m_ObjectHideFlags: 0
@@ -1847,6 +1848,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWriting
   dialogueSettings: {fileID: 11400000, guid: 868d3d54a38fe8e4db3eb80a4d77ce6a, type: 2}
   textBox: {fileID: 758820795}
+  gameManager: {fileID: 0}
 --- !u!1 &1427125668
 GameObject:
   m_ObjectHideFlags: 0
@@ -1860,7 +1862,7 @@ GameObject:
   - component: {fileID: 1427125670}
   - component: {fileID: 1427125669}
   m_Layer: 5
-  m_Name: FinsishScreen
+  m_Name: FinnishScreen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

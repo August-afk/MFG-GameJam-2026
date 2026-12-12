@@ -15,9 +15,11 @@ MonoBehaviour:
   lines:
   - Work starts tomorrow, and I need to [sleep].
   - I guess I'll start counting sheep.
-  - This is getting a bit out of hand...
-  cutOffLine: 1
-  duringGameplayTimings: 
+  - This is easy...
+  - Okay... a bit harder
+  - This is getting out of hand...
+  cutOffLine: 2
+  duringGameplayTimings: 070000000d0000001e000000
   startDemoLine: 0
   demoAnimals: []
   demoTimings: []

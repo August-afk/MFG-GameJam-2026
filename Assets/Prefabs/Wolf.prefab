@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1022037255267190126}
   - component: {fileID: 4779961018302404563}
   - component: {fileID: -5709673979848193357}
+  - component: {fileID: -7422081617281448997}
   m_Layer: 0
   m_Name: Wolf
   m_TagString: Untagged
@@ -104,3 +105,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1b815f7f8b39b84286cfb71db52064f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Animal
+--- !u!95 &-7422081617281448997
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6326952138066676805}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fb43cf7a8e904d74fad882ce87588e63, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

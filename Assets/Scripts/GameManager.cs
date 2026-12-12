@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
 
     float timeUntilNextSpawn;
     float levelTime;
-    bool isLevelDone;
+    public LevelStage levelStageEnum = LevelStage.START;
 
     int playerCounter;
     public int PlayerCounter
@@ -41,9 +41,16 @@ public class GameManager : MonoBehaviour
         PlayerCounter += (int)value.Get<float>();
     }
 
+    public void StartGame()
+    {
+        PlayerCounter = 0;
+        realSheepCount = 0;
+        levelStageEnum = LevelStage.GAMEPLAY;
+    }
+
     private void FixedUpdate()
     {
-        if (levelTime > 0)
+        if(levelStageEnum == LevelStage.GAMEPLAY)
         {
             if (timeUntilNextSpawn < 0)
             {
@@ -54,11 +61,11 @@ public class GameManager : MonoBehaviour
                 timeUntilNextSpawn -= Time.fixedDeltaTime;
             }
             levelTime -= Time.fixedDeltaTime;
-        }
-        else if (!isLevelDone)
-        {
-            isLevelDone = true;
-            StartCoroutine(FinishLevel());
+            if (levelTime < 0)
+            {
+                levelStageEnum = LevelStage.END;
+                StartCoroutine(FinishLevel());
+            }
         }
     }
 
@@ -121,6 +128,58 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void SpawnSpecificAnimal(GameObject animal)
+    { 
+        if(animal == animalPrefabs.sheepPrefab)
+        {
+            Instantiate(animalPrefabs.sheepPrefab);
+            realSheepCount += 1;
+            return;
+        }
+        if (animal == animalPrefabs.sheepTroll)
+        {
+            Instantiate(animalPrefabs.sheepTroll);
+            realSheepCount += 0;
+            return;
+        }
+        if (animal == animalPrefabs.pigPrefab)
+        {
+            Instantiate(animalPrefabs.pigPrefab);
+            realSheepCount += 0;
+            return;
+        }
+        if (animal == animalPrefabs.pigTroll)
+        {
+            Instantiate(animalPrefabs.pigTroll);
+            realSheepCount += 0;
+            return;
+        }
+        if (animal == animalPrefabs.wolvesPrefab)
+        {
+            Instantiate(animalPrefabs.wolvesPrefab);
+            realSheepCount += -2;
+            return;
+        }
+        if (animal == animalPrefabs.wolfTroll)
+        {
+            Instantiate(animalPrefabs.wolfTroll);
+            realSheepCount += 0;
+            return;
+        }
+        if (animal == animalPrefabs.ramPrefab)
+        {
+            Instantiate(animalPrefabs.ramPrefab);
+            realSheepCount += 5;
+            return;
+        }
+        if (animal == animalPrefabs.ramTroll)
+        {
+            Instantiate(animalPrefabs.ramTroll);
+            realSheepCount += 0;
+            return;
+        }
+    }
+
     IEnumerator FinishLevel()
     {
         yield return new WaitForSeconds(5);
@@ -180,5 +239,12 @@ public class GameManager : MonoBehaviour
                 return false;
         }
         return true;
+    }
+
+    public enum LevelStage
+    {
+        START,
+        GAMEPLAY,
+        END
     }
 }

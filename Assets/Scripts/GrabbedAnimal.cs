@@ -5,13 +5,9 @@ public class GrabbedAnimal : Animal
 {
     GameObject troll;
 
-    private void Awake()
-    {
-        troll = transform.parent.Find("Troll").gameObject;
-    }
-
     private void Start()
     {
+        troll = transform.parent.Find("Troll").gameObject;
         StartCoroutine(MultipleJumps());
     }
 

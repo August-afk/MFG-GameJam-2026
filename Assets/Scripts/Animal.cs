@@ -3,6 +3,12 @@ using UnityEngine;
 
 public class Animal : MonoBehaviour
 {
+    Animator animator;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
     private void Start()
     {
         StartCoroutine(MultipleJumps());
@@ -56,6 +62,7 @@ public class Animal : MonoBehaviour
 
     IEnumerator Land(float point1, float point2)
     {
+        animator.SetBool("isBend", true);
         float duration = 0.2f;
         float timeElapsed = 0f;
         while (timeElapsed < duration)
@@ -73,5 +80,6 @@ public class Animal : MonoBehaviour
             timeElapsed += Time.deltaTime;
             yield return new WaitForFixedUpdate();
         }
+        animator.SetBool("isBend", false);
     }
 }

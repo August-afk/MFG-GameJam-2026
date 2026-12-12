@@ -6,6 +6,13 @@ public class DialogueWriting : MonoBehaviour
 {
     [SerializeField] DialogueSettings dialogueSettings;
     [SerializeField] TextMeshProUGUI textBox;
+    [SerializeField] GameManager gameManager;
+
+    private void Awake()
+    {
+        gameManager = GetComponent<GameManager>();
+    }
+
     void Start()
     {
         StartCoroutine(WriteStartDialogue());
@@ -13,26 +20,42 @@ public class DialogueWriting : MonoBehaviour
 
     IEnumerator WriteStartDialogue()
     {
-        for(int i = 0; i <= dialogueSettings.cutOffLine; i++)
+        for(int i = 0; i < dialogueSettings.cutOffLine; i++)
         {
             if (i == dialogueSettings.startDemoLine) StartCoroutine(StartDemo());
-            float duration = 1f;
-            float timeElapsed = 0f;
-            while (timeElapsed < duration)
-            {
-                float t = timeElapsed / duration;
-                WriteText(dialogueSettings.lines[i].Substring(0, (int)Mathf.Ceil(Mathf.Lerp(0, dialogueSettings.lines[i].Length, t))));
-                timeElapsed += Time.deltaTime;
-                yield return new WaitForFixedUpdate();
-            }
-            WriteText(dialogueSettings.lines[i]);
-            yield return new WaitForSeconds(3);
+            StartCoroutine(WriteText(dialogueSettings.lines[i]));
+            yield return new WaitForSeconds(4);
         }
-        yield return new WaitForSeconds(2);
+        gameManager.StartGame();
+        StartCoroutine(WriteGameplayDialogue());
+    }
+
+    IEnumerator WriteGameplayDialogue()
+    {
+        for(int i = dialogueSettings.cutOffLine; i < dialogueSettings.lines.Length; i++)
+        {
+            yield return new WaitForSeconds(dialogueSettings.duringGameplayTimings[i - dialogueSettings.cutOffLine]);
+            StartCoroutine(WriteText(dialogueSettings.lines[i]));
+        }
+    }
+
+    IEnumerator WriteText(string text)
+    {
+        float duration = 1f;
+        float timeElapsed = 0f;
+        while (timeElapsed < duration)
+        {
+            float t = timeElapsed / duration;
+            ConvertText(text.Substring(0, (int)Mathf.Ceil(Mathf.Lerp(0, text.Length, t))));
+            timeElapsed += Time.deltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+        ConvertText(text);
+        yield return new WaitForSeconds(3);
         textBox.text = "";
     }
 
-    void WriteText(string text)
+    void ConvertText(string text)
     {
         text = text.Replace("[", "<color=\"red\">");
         text = text.Replace("]", "<color=\"white\">");
@@ -44,7 +67,7 @@ public class DialogueWriting : MonoBehaviour
         for(int i = 0; i < dialogueSettings.demoAnimals.Length; i++)
         {
             yield return new WaitForSeconds(dialogueSettings.demoTimings[i]);
-            Instantiate(dialogueSettings.demoAnimals[i]);
+            gameManager.SpawnSpecificAnimal(dialogueSettings.demoAnimals[i]);
         }
     }
 }
