@@ -15,5 +15,5 @@ MonoBehaviour:
   stageLength: 20
   Pigs: 1
   Wolves: 1
-  Troll: 0
+  Troll: 1
   BlackSheep: 0
