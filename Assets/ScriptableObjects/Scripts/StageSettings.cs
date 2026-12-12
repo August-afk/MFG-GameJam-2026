@@ -9,8 +9,9 @@ public class StageSettings : ScriptableObject
     public bool Pigs;
     public bool Wolves;
     public bool Troll;
-    public bool BlackSheep;
+    public bool Ram;
 
+    public float[] speedIncreasesAfterSeconds;
 }
 public enum AnimalType
     {

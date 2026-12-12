@@ -15,8 +15,8 @@ MonoBehaviour:
   sheepPrefab: {fileID: 4535144598852918707, guid: fa88f8db8441ee245ac9b4e256f98eaa, type: 3}
   pigPrefab: {fileID: 8406109692084578324, guid: c15247171235469418094eea6863362f, type: 3}
   wolvesPrefab: {fileID: 6326952138066676805, guid: 587f1d3dfba914c4898d4855a5bbb3ca, type: 3}
-  ramPrefab: {fileID: 0}
+  ramPrefab: {fileID: 4734231830407107077, guid: 45a68542c1349174f9e90104ae8c3af9, type: 3}
   sheepTroll: {fileID: 2100854436177265281, guid: 1675f244b8790a140bf495a2668869bd, type: 3}
   pigTroll: {fileID: 1266498503288257755, guid: 1b934015df66cf040bfa8268c560a103, type: 3}
   wolfTroll: {fileID: 2678028958300997899, guid: 16f1e33d74b841a468c0624cc895a111, type: 3}
-  ramTroll: {fileID: 0}
+  ramTroll: {fileID: 3977748084617661827, guid: dd11ad2bd9cab794f88b9d71bbc1148c, type: 3}

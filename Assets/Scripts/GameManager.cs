@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
     int realSheepCount;
 
     float timeUntilNextSpawn;
+    float maxSpawnInterval = 5;
+
     float levelTime;
     public LevelStage levelStageEnum = LevelStage.START;
 
@@ -46,6 +48,7 @@ public class GameManager : MonoBehaviour
         PlayerCounter = 0;
         realSheepCount = 0;
         levelStageEnum = LevelStage.GAMEPLAY;
+        StartCoroutine(IncreaseSpeedOverTime());
     }
 
     private void FixedUpdate()
@@ -61,7 +64,7 @@ public class GameManager : MonoBehaviour
                 timeUntilNextSpawn -= Time.fixedDeltaTime;
             }
             levelTime -= Time.fixedDeltaTime;
-            if (levelTime < 0)
+            if (levelTime <= 0)
             {
                 levelStageEnum = LevelStage.END;
                 StartCoroutine(FinishLevel());
@@ -69,9 +72,18 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    IEnumerator IncreaseSpeedOverTime()
+    {
+        for(int i = 0; i < stageSettings.speedIncreasesAfterSeconds.Length; i++)
+        {
+            yield return new WaitForSeconds(stageSettings.speedIncreasesAfterSeconds[i]);
+            maxSpawnInterval -= 0.5f;
+        }
+    }
+
     int SpawnAnimal()
     {
-        timeUntilNextSpawn = Random.Range(1, 3);
+        timeUntilNextSpawn = Random.Range(0.2f, maxSpawnInterval);
         // random number between zero and total probability
         int rand = Random.Range(1, 6);
         int trollChance = (stageSettings.Troll) ? Random.Range(1, 6) : 0;
@@ -109,6 +121,27 @@ public class GameManager : MonoBehaviour
                 {
                     Instantiate(animalPrefabs.wolvesPrefab);
                     return -2;
+                }
+            }
+            else
+            {
+                rand -= 1;
+            }
+        }
+        if (stageSettings.Ram)
+        {
+            if (rand <= 1)
+            {
+                timeUntilNextSpawn += 2;
+                if (trollChance == 1)
+                {
+                    Instantiate(animalPrefabs.ramTroll);
+                    return 0;
+                }
+                else
+                {
+                    Instantiate(animalPrefabs.ramPrefab);
+                    return 5;
                 }
             }
             else
@@ -220,6 +253,7 @@ public class GameManager : MonoBehaviour
                 break;
             case 0:
                 levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 8 hours of sleep!";
+                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
                 break;
             case 1:
                 levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 9 hours of sleep.";
