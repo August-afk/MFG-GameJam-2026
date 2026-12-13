@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 52fe3512a0095ef4b9f5d8614990188c, type: 3}
-  m_Name: StageSettings
+  m_Name: Thursday
   m_EditorClassIdentifier: Assembly-CSharp::StageSettings
   stageLength: 60
   Pigs: 1
