@@ -15,10 +15,10 @@ MonoBehaviour:
   lines:
   - Mondays, Amirite.
   - Back to it, i guess.
-  - Hey that sheep looks kind of we- Wait, that's a #wolf!. Those don't count.
+  - Hey that sheep looks kind of we- Wait, that's a [wolf]. Those don't count.
   - 'It sounds like it ate two other sheep so I guess I''ll #remove two from the
     count instead%. '
-  cutOffLine: 0
+  cutOffLine: 4
   duringGameplayTimings: 
   startDemoLine: 1
   demoAnimals:

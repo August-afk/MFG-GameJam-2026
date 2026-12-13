@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] StageSettings stageSettings;
     [SerializeField] AnimalPrefabs animalPrefabs;
     [SerializeField] GameObject skipButton;
+    [SerializeField] TextMeshProUGUI demoCounter;
     AudioSource audioSource;
     int realSheepCount;
 
@@ -31,10 +32,6 @@ public class GameManager : MonoBehaviour
             playerCounter = value;
             playerCounter = (playerCounter < 0) ? 0 : playerCounter;
             sheepCounterText.text = playerCounter.ToString();
-            if(levelStageEnum == LevelStage.START)
-            {
-                sheepCounterText.color = (playerCounter == realSheepCount) ? Color.green : Color.red;
-            }
         }
     }
 
@@ -66,23 +63,32 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(levelStageEnum == LevelStage.GAMEPLAY)
+        if(levelStageEnum == LevelStage.START)
         {
-            if (timeUntilNextSpawn < 0)
-            {
-                realSheepCount += SpawnAnimal();
-            }
-            else
-            {
-                timeUntilNextSpawn -= Time.fixedDeltaTime;
-            }
-            levelTime -= Time.fixedDeltaTime;
-            if (levelTime <= 0)
-            {
-                levelStageEnum = LevelStage.END;
-                StartCoroutine(FinishLevel());
-            }
+            demoCounter.gameObject.SetActive(true);
+            demoCounter.text = "Real Count: " + realSheepCount;
         }
+        else
+        {
+            demoCounter.gameObject.SetActive(false);
+        }
+        if (levelStageEnum == LevelStage.GAMEPLAY)
+                {
+                    if (timeUntilNextSpawn < 0)
+                    {
+                        realSheepCount += SpawnAnimal();
+                    }
+                    else
+                    {
+                        timeUntilNextSpawn -= Time.fixedDeltaTime;
+                    }
+                    levelTime -= Time.fixedDeltaTime;
+                    if (levelTime <= 0)
+                    {
+                        levelStageEnum = LevelStage.END;
+                        StartCoroutine(FinishLevel());
+                    }
+                }
     }
 
     IEnumerator IncreaseSpeedOverTime()
@@ -264,47 +270,47 @@ public class GameManager : MonoBehaviour
         switch(playerCounter - realSheepCount)
         {
             case < -3:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You didn't sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You didn't sleep.";
                 scoreScreen.transform.Find("Very Little").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 return false;
             case -3:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 5 hours of sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 5 hours of sleep. Aim for 8 hours.";
                 scoreScreen.transform.Find("Little").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case -2:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 6 hours of sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 6 hours of sleep. Aim for 8 hours.";
                 scoreScreen.transform.Find("Little").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case -1:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 7 hours of sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 7 hours of sleep. Aim for 8 hours.";
                 scoreScreen.transform.Find("Little").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case 0:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 8 hours of sleep!";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 8 hours of sleep!";
                 scoreScreen.transform.Find("Perfect").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case 1:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 9 hours of sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 9 hours of sleep. Aim for 8 hours.";
                 scoreScreen.transform.Find("Much").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case 2:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 10 hours of sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 10 hours of sleep. Aim for 8 hours.";
                 scoreScreen.transform.Find("Much").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case 3:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 11 hours of sleep.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You got 11 hours of sleep. Aim for 8 hours.";
                 scoreScreen.transform.Find("Much").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 break;
             case > 3:
-                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You overslept.";
+                scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You overslept.";
                 scoreScreen.transform.Find("To much").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 return false;
