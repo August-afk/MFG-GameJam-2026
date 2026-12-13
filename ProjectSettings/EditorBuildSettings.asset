@@ -11,6 +11,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Sunday.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Monday.unity
+    guid: a70e75e51712cf640ba14b87fbe43ab0
+  - enabled: 1
+    path: Assets/Scenes/Tuesday.unity
+    guid: 9a1aa6fcc0d67da4489ddbd3ef6c41ff
+  - enabled: 1
+    path: Assets/Scenes/Wednesday.unity
+    guid: 9f89d17781fe0f1489c5387a4df7e385
+  - enabled: 1
+    path: Assets/Scenes/Thursday.unity
+    guid: a84d20400814f6547974e226ba4af541
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
