@@ -2540,7 +2540,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2, y: 127}
+  m_AnchoredPosition: {x: 0, y: 127}
   m_SizeDelta: {x: 208.52, y: 92.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1250053967
@@ -2675,10 +2675,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 542841029}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 4.55e-13, y: 16}
+  m_SizeDelta: {x: 612.62, y: 135.62}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1452909664
 MonoBehaviour:
@@ -2700,7 +2700,40 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Music - TheIckeBog
+  m_text: 'Code - Agust Nordling
+
+    Design - SvergiesRiksdag
+
+    Music - TheIckeBog
+
+
+    sheep
+    sound.mp3 by milkotz -- https://freesound.org/s/618865/ -- License: Creative
+    Commons 0
+
+    Basic Retro Jump by CJspellsfish -- https://freesound.org/s/727650/
+    -- License: Creative Commons 0
+
+    witch''s laugh by Yogoorth -- https://freesound.org/s/589144/
+    -- License: Creative Commons 0
+
+    wolf-growl.wav by newagesoup -- https://freesound.org/s/338674/
+    -- License: Attribution 4.0
+
+    crunch_munch.wav by konstati -- https://freesound.org/s/646849/
+    -- License: Creative Commons 0
+
+    Pig - Snort 10 - 96kHz.wav by JarredGibb
+    -- https://freesound.org/s/233148/ -- License: Creative Commons 0
+
+    Pig -
+    Snort 6 - 96kHz.wav by JarredGibb -- https://freesound.org/s/233165/ -- License:
+    Creative Commons 0
+
+    pig.wav by tim.kahn -- https://freesound.org/s/109910/
+    -- License: Attribution 4.0
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2727,8 +2760,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
