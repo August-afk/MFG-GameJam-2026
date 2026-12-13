@@ -3313,6 +3313,8 @@ MonoBehaviour:
   stageSettings: {fileID: 11400000, guid: b03d231432ab2ae47b1f0c89d70a8d56, type: 2}
   animalPrefabs: {fileID: 11400000, guid: c6323d64ccdf74b4caff2f4ab17fbd20, type: 2}
   skipButton: {fileID: 1086653360}
+  demoCounter: {fileID: 0}
+  animatorGuy: {fileID: 0}
   levelStageEnum: 0
 --- !u!4 &1381216375
 Transform:
@@ -3387,11 +3389,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
-  m_Volume: 0.493
+  m_Resource: {fileID: 8300000, guid: eae4986bf17d0d5488ef958c1033d37a, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.25
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
