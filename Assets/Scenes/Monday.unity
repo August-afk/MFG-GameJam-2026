@@ -1643,9 +1643,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: eae4986bf17d0d5488ef958c1033d37a, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.493
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1777,6 +1777,7 @@ MonoBehaviour:
   animalPrefabs: {fileID: 11400000, guid: c6323d64ccdf74b4caff2f4ab17fbd20, type: 2}
   skipButton: {fileID: 1239626889}
   demoCounter: {fileID: 626248147}
+  animatorGuy: {fileID: 0}
   levelStageEnum: 0
 --- !u!4 &802692022
 Transform:
