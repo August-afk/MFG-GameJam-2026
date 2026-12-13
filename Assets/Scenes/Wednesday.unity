@@ -3793,7 +3793,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   sheepCounterText: {fileID: 504145377}
   levelFinishedUI: {fileID: 1427125668}
-  stageSettings: {fileID: 11400000, guid: b03d231432ab2ae47b1f0c89d70a8d56, type: 2}
+  stageSettings: {fileID: 11400000, guid: ef6fd1c870c0d0d48aaaf5d9a69ada41, type: 2}
   animalPrefabs: {fileID: 11400000, guid: c6323d64ccdf74b4caff2f4ab17fbd20, type: 2}
   skipButton: {fileID: 1086653360}
   demoCounter: {fileID: 4323301}
@@ -3856,7 +3856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3087e8f53b843404aaad171edfa8c8b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWriting
-  dialogueSettings: {fileID: 11400000, guid: 868d3d54a38fe8e4db3eb80a4d77ce6a, type: 2}
+  dialogueSettings: {fileID: 11400000, guid: 985ea69b497ca5140bc5bd5bd4aaf87a, type: 2}
   textBox: {fileID: 758820795}
   gameManager: {fileID: 0}
   dream: {fileID: 737844484}
