@@ -20,3 +20,14 @@ MonoBehaviour:
   pigTroll: {fileID: 1266498503288257755, guid: 1b934015df66cf040bfa8268c560a103, type: 3}
   wolfTroll: {fileID: 2678028958300997899, guid: 16f1e33d74b841a468c0624cc895a111, type: 3}
   ramTroll: {fileID: 3977748084617661827, guid: dd11ad2bd9cab794f88b9d71bbc1148c, type: 3}
+  sheepSounds:
+  - {fileID: 8300000, guid: 54193dd06a03d4548a5d95b253f346b3, type: 3}
+  - {fileID: 8300000, guid: 96e3f15ff4524814d8e5b25e7904f45e, type: 3}
+  - {fileID: 8300000, guid: ca5e14226b92dca48a270cf389d9687d, type: 3}
+  pigSounds:
+  - {fileID: 8300000, guid: 2124851b923d0534fa4970d2a4ac9800, type: 3}
+  - {fileID: 8300000, guid: 95182e2ecfa9b714e8df80547f2b2c79, type: 3}
+  - {fileID: 8300000, guid: 8905d3d3ef13f3b4190aebd9d0c485dc, type: 3}
+  wolfSounds:
+  - {fileID: 8300000, guid: 41de3f11673e77a43a1cfe2d1afe6af1, type: 3}
+  ramSounds: []

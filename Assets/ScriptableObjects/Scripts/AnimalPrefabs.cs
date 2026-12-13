@@ -13,4 +13,10 @@ public class AnimalPrefabs : ScriptableObject
     public GameObject pigTroll;
     public GameObject wolfTroll;
     public GameObject ramTroll;
+
+    [Header("Sounds")]
+    public AudioClip[] sheepSounds;
+    public AudioClip[] pigSounds;
+    public AudioClip[] wolfSounds;
+    public AudioClip[] ramSounds;
 }

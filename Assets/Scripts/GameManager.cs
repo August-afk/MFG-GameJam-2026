@@ -12,10 +12,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject levelFinishedUI;
     [SerializeField] StageSettings stageSettings;
     [SerializeField] AnimalPrefabs animalPrefabs;
+    [SerializeField] GameObject skipButton;
+    AudioSource audioSource;
     int realSheepCount;
 
     float timeUntilNextSpawn;
-    float maxSpawnInterval = 5;
+    float maxSpawnInterval = 5, minSpawnInterval = 3;
 
     float levelTime;
     public LevelStage levelStageEnum = LevelStage.START;
@@ -29,7 +31,16 @@ public class GameManager : MonoBehaviour
             playerCounter = value;
             playerCounter = (playerCounter < 0) ? 0 : playerCounter;
             sheepCounterText.text = playerCounter.ToString();
+            if(levelStageEnum == LevelStage.START)
+            {
+                sheepCounterText.color = (playerCounter == realSheepCount) ? Color.green : Color.red;
+            }
         }
+    }
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -45,9 +56,11 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        skipButton.SetActive(false);
         PlayerCounter = 0;
         realSheepCount = 0;
         levelStageEnum = LevelStage.GAMEPLAY;
+        sheepCounterText.color = Color.white;
         StartCoroutine(IncreaseSpeedOverTime());
     }
 
@@ -78,21 +91,27 @@ public class GameManager : MonoBehaviour
         {
             yield return new WaitForSeconds(stageSettings.speedIncreasesAfterSeconds[i]);
             maxSpawnInterval -= 0.5f;
+            minSpawnInterval = (maxSpawnInterval - 2f < 0.5f) ? 0.5f : maxSpawnInterval - 2f;
         }
     }
 
     int SpawnAnimal()
     {
-        timeUntilNextSpawn = Random.Range(0.2f, maxSpawnInterval);
+        timeUntilNextSpawn = Random.Range(minSpawnInterval, maxSpawnInterval);
         // random number between zero and total probability
         int rand = Random.Range(1, 6);
         int trollChance = (stageSettings.Troll) ? Random.Range(1, 6) : 0;
+        int soundChance = Random.Range(1, 21);
         // check if animal is true
         if (stageSettings.Pigs)
         {
             if(rand <= 1)
             {
-                if(trollChance == 1)
+                if (soundChance == 1)
+                {
+                    audioSource.PlayOneShot(animalPrefabs.pigSounds[(int)Mathf.Floor(Random.Range(0, animalPrefabs.pigSounds.Length))]);
+                }
+                if (trollChance == 1)
                 {
                     Instantiate(animalPrefabs.pigTroll);
                     return 0;
@@ -112,6 +131,10 @@ public class GameManager : MonoBehaviour
         {
             if (rand <= 1)
             {
+                if (soundChance == 1)
+                {
+                    audioSource.PlayOneShot(animalPrefabs.wolfSounds[(int)Mathf.Floor(Random.Range(0, animalPrefabs.wolfSounds.Length))]);
+                }
                 if (trollChance == 1)
                 {
                     Instantiate(animalPrefabs.wolfTroll);
@@ -148,6 +171,10 @@ public class GameManager : MonoBehaviour
             {
                 rand -= 1;
             }
+        }
+        if (soundChance == 1)
+        {
+            audioSource.PlayOneShot(animalPrefabs.sheepSounds[(int)Mathf.Floor(Random.Range(0, animalPrefabs.sheepSounds.Length))]);
         }
         if (trollChance == 1)
         {

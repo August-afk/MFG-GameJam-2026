@@ -3,6 +3,13 @@ using UnityEngine;
 
 public class Troll : MonoBehaviour
 {
+    AudioSource audioSource;
+    [SerializeField] AudioClip trollSound;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
     private void Start()
     {
         StartCoroutine(GrabAnimal());
@@ -15,6 +22,11 @@ public class Troll : MonoBehaviour
         while (timeElapsed < duration)
         {
             float t = timeElapsed / duration;
+            if(t > 0.9f && audioSource != null)
+            {
+                audioSource.PlayOneShot(trollSound);
+                audioSource = null;
+            }
             transform.position = new Vector2(2.5f, Mathf.Lerp(-3, 2, t));
             timeElapsed += Time.deltaTime;
             yield return new WaitForFixedUpdate();

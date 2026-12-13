@@ -62,6 +62,8 @@ public class Animal : MonoBehaviour
 
     IEnumerator Land(float point1, float point2)
     {
+        //if(Random.Range(0, 5) == 0)
+            AudioHandler.GetStepSound();
         animator.SetBool("isBend", true);
         float duration = 0.2f;
         float timeElapsed = 0f;

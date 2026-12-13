@@ -13,7 +13,17 @@ MonoBehaviour:
   m_Name: Sunday
   m_EditorClassIdentifier: Assembly-CSharp::StageSettings
   stageLength: 60
-  Pigs: 1
-  Wolves: 1
-  Troll: 1
-  BlackSheep: 0
+  Pigs: 0
+  Wolves: 0
+  Troll: 0
+  Ram: 0
+  speedIncreasesAfterSeconds:
+  - 13
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 17
+  - 0
+  - 20
