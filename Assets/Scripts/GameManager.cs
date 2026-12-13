@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI demoCounter;
     AudioSource audioSource;
     int realSheepCount;
-    Animator animator;
+    [SerializeField] Animator animatorGuy;
     bool isThinking = false;
 
     float timeUntilNextSpawn;
@@ -40,7 +40,6 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
-        animator = GetComponent<animator>();
     }
 
     private void Start()
@@ -51,8 +50,15 @@ public class GameManager : MonoBehaviour
     [Preserve]
     void OnMainCounterAdd(InputValue value)
     {
-        isThinking = true;
+        StartCoroutine(MakeGuyThink());
         PlayerCounter += (int)value.Get<float>();
+    }
+
+    IEnumerator MakeGuyThink()
+    {
+        animatorGuy.SetBool("isThinking", true);
+        yield return new WaitForSeconds(2);
+        animatorGuy.SetBool("isThinking", false);
     }
 
     public void StartGame()
