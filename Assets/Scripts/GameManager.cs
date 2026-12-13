@@ -260,43 +260,53 @@ public class GameManager : MonoBehaviour
 
     bool CheckScore()
     {
+        GameObject scoreScreen = levelFinishedUI.transform.Find("ScoreScreen").gameObject;
         switch(playerCounter - realSheepCount)
         {
             case < -3:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You didn't sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You didn't sleep.";
+                scoreScreen.transform.Find("Very Little").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 return false;
             case -3:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 5 hours of sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 5 hours of sleep.";
+                scoreScreen.transform.Find("Little").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case -2:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 6 hours of sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 6 hours of sleep.";
+                scoreScreen.transform.Find("Little").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case -1:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 7 hours of sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 7 hours of sleep.";
+                scoreScreen.transform.Find("Little").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case 0:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 8 hours of sleep!";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 8 hours of sleep!";
+                scoreScreen.transform.Find("Perfect").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case 1:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 9 hours of sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 9 hours of sleep.";
+                scoreScreen.transform.Find("Much").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case 2:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 10 hours of sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 10 hours of sleep.";
+                scoreScreen.transform.Find("Much").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case 3:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You got 11 hours of sleep.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You got 11 hours of sleep.";
+                scoreScreen.transform.Find("Much").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 break;
             case > 3:
-                levelFinishedUI.transform.Find("ScoreScreen").GetComponentInChildren<TextMeshProUGUI>().text = "You overslept.";
-                levelFinishedUI.transform.Find("ScoreScreen").gameObject.SetActive(true);
+                scoreScreen.GetComponentInChildren<TextMeshProUGUI>().text = "You overslept.";
+                scoreScreen.transform.Find("To much").gameObject.SetActive(true);
+                scoreScreen.SetActive(true);
                 return false;
         }
         return true;
