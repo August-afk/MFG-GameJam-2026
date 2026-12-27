@@ -321,7 +321,7 @@ public class GameManager : MonoBehaviour
                 break;
             case > 3:
                 scoreScreen.transform.Find("SleepTime").GetComponent<TextMeshProUGUI>().text = "You overslept.";
-                scoreScreen.transform.Find("To much").gameObject.SetActive(true);
+                scoreScreen.transform.Find("Too Much").gameObject.SetActive(true);
                 scoreScreen.SetActive(true);
                 return false;
         }
